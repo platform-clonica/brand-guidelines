@@ -8,6 +8,7 @@ export function Objetivos({ slide, page }: { slide: Extract<Slide, { kind: 'obje
   return (
     <div className={`frame theme-${slide.theme} objetivos`}>
       <Chrome page={page} />
+      <div className="objbody">
       <div className="title">{inline(slide.title)}</div>
       <ol className="list">
         {slide.items.map((it, i) => (
@@ -17,6 +18,7 @@ export function Objetivos({ slide, page }: { slide: Extract<Slide, { kind: 'obje
           </li>
         ))}
       </ol>
+      </div>
       <ImageSlot image={slide.image} className="photo" slideIndex={page - 1} />
     </div>
   );
