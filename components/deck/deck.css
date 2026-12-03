@@ -373,12 +373,23 @@ body.ix-viewer main{padding:0 !important; margin:0 !important;}
 
 /* Budget (ref p.42) */
 .ix-deck .budget .title{position:absolute; left:var(--ml); top:80px; font-family:var(--serif); font-weight:300; font-size:var(--title-section);}
-.ix-deck .budget .table{position:absolute; left:var(--ml); bottom:92px; width:418px;}
-.ix-deck .budget .row{display:flex; justify-content:space-between; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--hairline); font:400 13px/1 var(--mono); color:var(--ink-body);}
+.ix-deck .budget .table{position:absolute; left:var(--ml); bottom:92px; width:418px; display:grid; grid-template-columns:1fr auto; column-gap:24px;}
+/* Two columns shared by every row (subgrid off .table): the amount column is as wide as the widest
+   amount, Total included, and never breaks — it used to wrap its "€" onto a second line when the
+   concept ran long. Every concept gets the same remaining width, so they all wrap at one edge, and
+   a 24px half gutter keeps them off the amounts. `baseline` sets the amount on the concept's FIRST
+   line. */
+.ix-deck .budget .row{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--hairline); font:400 13px/1 var(--mono); color:var(--ink-body);}
+/* A concept can wrap, and at line-height 1 its lines touched. 1.4 (the deck's mono reading
+   leading) opens them; the row's padding drops by the same .2em half-leading so a one-line row
+   keeps its exact 43px height — and the table, bottom-anchored, doesn't move. The total row is
+   left alone: the conditions column is aligned to its padding. */
+.ix-deck .budget .row:not(.total){padding:calc(15px - .2em) 0;}
+.ix-deck .budget .row:not(.total) > span:first-child{line-height:1.4;}
 .ix-deck .budget .row.total{font-weight:600; color:var(--ink); border-bottom:none; padding-top:18px;}
 /* `nototal`: sin fila de total, el filete de la última partida separaba de la nada. */
 .ix-deck .budget .table.nototal .row:last-child{border-bottom:none;}
-.ix-deck .budget .amt{font-variant-numeric:tabular-nums;}
+.ix-deck .budget .amt{font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right;}
 /* Bottom-anchored so the conditions end level with the Total and grow UP as they change,
    however many there are. 107 = the table's bottom:92 + the total row's 15px bottom padding, so the
    last condition's baseline meets the Total's. */
