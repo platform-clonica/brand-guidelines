@@ -447,11 +447,18 @@ body.ix-viewer main{padding:0 !important; margin:0 !important;}
 
 /* Roadmap fases (ref p.35) — phase columns */
 .ix-deck .roadmapphases .title{position:absolute; left:var(--ml); top:56px; font-family:var(--serif); font-weight:300; font-size:var(--title-section);}
-.ix-deck .roadmapphases .sub{position:absolute; left:var(--ml); top:122px; font:400 13px/1.4 var(--mono); color:var(--ink-mute);}
+/* Subtitle + phases share one flow box, so the cards always sit a full 48px gutter below the
+   subtitle's last line, however many lines it wraps to. They used to be pinned at top:172 under a
+   free-floating subtitle: one line left 32px, two lines only 14px. The box keeps the page margins,
+   so a long subtitle wraps at --mr like the cards instead of running to the canvas edge. With no
+   subtitle the cards keep their old 172 top (122 + 50). */
+.ix-deck .roadmapphases .rmbody{position:absolute; left:var(--ml); right:var(--mr); top:122px; display:flex; flex-direction:column; gap:48px;}
+.ix-deck .roadmapphases .rmbody > .phases:first-child{margin-top:50px;}
+.ix-deck .roadmapphases .sub{font:400 13px/1.4 var(--mono); color:var(--ink-mute);}
 /* Gap is the 24px half-gutter (was an off-system 34). This layout takes up to 4 phases, and at 4
    the cards get narrow enough that the copy wraps into an overflow off the bottom edge — the fix
    is horizontal, buying line length back rather than shrinking type. */
-.ix-deck .roadmapphases .phases{position:absolute; left:var(--ml); right:var(--mr); top:172px; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:24px;}
+.ix-deck .roadmapphases .phases{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:24px;}
 /* Each phase on a white card, like the columns slide — the grid stretches them to the tallest, so
    no staircase whatever the copy. Vertical padding stays the 24px half-gutter to match those cards;
    the sides come in to 18px, which with the tighter gap widens the 4-up text column 192→212px

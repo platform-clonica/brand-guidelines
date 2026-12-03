@@ -8,6 +8,7 @@ export function RoadmapPhases({ slide, page }: { slide: Extract<Slide, { kind: '
     <div className={`frame theme-${slide.theme} roadmapphases`}>
       <Chrome page={page} />
       <div className="title">{inline(slide.title || 'Roadmap')}</div>
+      <div className="rmbody">
       {slide.subtitle && <div className="sub">{inline(slide.subtitle)}</div>}
       <div className="phases">
         {slide.phases.map((ph, i) => (
@@ -27,6 +28,7 @@ export function RoadmapPhases({ slide, page }: { slide: Extract<Slide, { kind: '
             )}
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
