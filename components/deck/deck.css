@@ -306,7 +306,12 @@ body.ix-viewer main{padding:0 !important; margin:0 !important;}
 
 /* 6 · Gantt */
 .ix-deck .gantt .title{position:absolute; left:var(--ml); top:72px; font-family:var(--serif); font-weight:300; font-size:var(--title-section);}
-.ix-deck .gantt .sub{position:absolute; left:calc(var(--ml) + 2px); top:136px; font:400 13px/1 var(--mono); color:var(--ink-mute);}
+/* Subtitle: up to two lines. It had no right edge, so a long one ran to the canvas border; it now
+   stops at --mr like the chart. Leading goes 1 → 1.4 (the roadmap subtitle's) so a second line
+   doesn't touch the first, and top comes up 136 → 133 to absorb the 2.6px half-leading — the
+   first line sits where it always did. The chart stays pinned at 236: even at two lines
+   (133 + 36 = 169) that leaves 67px, more air than the roadmap's 48. */
+.ix-deck .gantt .sub{position:absolute; left:calc(var(--ml) + 2px); right:var(--mr); top:133px; font:400 13px/1.4 var(--mono); color:var(--ink-mute);}
 .ix-deck .gantt .chart{position:absolute; left:var(--ml); right:var(--mr); top:236px; display:grid; grid-template-columns:130px repeat(8,1fr); align-items:center;}
 .ix-deck .gantt .ghd{font:600 13px/1 var(--mono); text-align:center; padding-bottom:14px; color:var(--ink);}
 .ix-deck .gantt .ghd.lbl{text-align:left;}
