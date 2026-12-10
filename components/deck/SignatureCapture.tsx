@@ -1,19 +1,21 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 /* Desde publicApi, NO desde api: este componente lo monta el visor público, y api.ts arrastra el
    SDK de Supabase entero. Ver la cabecera de lib/decks/publicApi.ts. */
 import { signDeck } from '@/lib/decks/publicApi';
 import type { DeckSignature } from '@/lib/decks/types';
 import { SIGN_STRINGS, type DeckLang } from '@/lib/deck/lang';
+import { DeckLangContext } from './viewer';
 
 /* Client-facing signature pad on the Acceptance page (viewer route only). Draws on a canvas,
    captures name/email, and POSTs to /api/sign. Once signed, the deck shows the immutable
-   signed state to anyone who reopens the link. Its UI copy follows the deck's language (`lang`,
-   deduced from the markdown — see lib/deck/lang.ts), so an English deck prints an English pad. */
-export function SignatureCapture({ deckId, initial, lang = 'es' }: { deckId: string; initial: DeckSignature | null; lang?: DeckLang }) {
+   signed state to anyone who reopens the link. Its UI copy follows the deck's language
+   (DeckLangContext, deduced from the markdown — lib/deck/lang.ts), so an English deck prints an
+   English pad. */
+export function SignatureCapture({ deckId, initial }: { deckId: string; initial: DeckSignature | null }) {
   const [signed, setSigned] = useState<DeckSignature | null>(initial);
-  const t = SIGN_STRINGS[lang];
+  const t = SIGN_STRINGS[useContext(DeckLangContext)];
   if (signed) return <SignedState sig={signed} t={t} />;
   return <Pad deckId={deckId} onSigned={setSigned} t={t} />;
 }

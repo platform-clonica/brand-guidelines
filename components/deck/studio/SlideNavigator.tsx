@@ -103,7 +103,7 @@ export function SlideNavigator({
                 outlineOffset: 2, opacity: isActive ? 1 : 0.7, transition: 'opacity .2s',
               }}
             >
-              <SlideThumb slide={slide} page={i + 1} width={thumbW} />
+              <SlideThumb slide={slide} page={i + 1} width={thumbW} lang={deck.lang} />
             </div>
             <span style={{ font: `500 9px/1 ${MONO}`, letterSpacing: '.06em', color: isActive ? colors.warmLight : 'rgba(245,242,237,.5)' }}>
               {i + 1}

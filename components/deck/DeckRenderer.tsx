@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import './deck.css';
 import type { Deck, Slide } from '@/lib/deck/types';
-import { ImageEditContext, ViewerContext, SignContext, ClientLogoContext, type SignCtx } from './viewer';
+import { ImageEditContext, ViewerContext, SignContext, ClientLogoContext, DeckLangContext, type SignCtx } from './viewer';
 import { Cover, Statement, Bullets, Columns, Split, Gantt, Closing, Paragraph, Manifesto, Team, Clients, Budget, Acceptance, Contexto, ElReto, Objetivos, RoadmapPhases } from './layouts';
 
 export function renderSlide(slide: Slide, page: number) {
@@ -56,6 +56,7 @@ export function DeckRenderer({
   }, [deck]);
 
   return (
+    <DeckLangContext.Provider value={deck.lang ?? 'es'}>
     <ViewerContext.Provider value={viewer}>
       <SignContext.Provider value={sign}>
         <ClientLogoContext.Provider value={clientLogo}>
@@ -71,5 +72,6 @@ export function DeckRenderer({
         </ClientLogoContext.Provider>
       </SignContext.Provider>
     </ViewerContext.Provider>
+    </DeckLangContext.Provider>
   );
 }

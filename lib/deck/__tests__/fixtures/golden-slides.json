@@ -239,7 +239,8 @@
       9,
       10,
       11
-    ]
+    ],
+    "lang": "es"
   },
   "tpl-informe": {
     "slides": [
@@ -309,7 +310,8 @@
       2,
       3,
       4
-    ]
+    ],
+    "lang": "es"
   },
   "tpl-generica": {
     "slides": [
@@ -362,7 +364,8 @@
       2,
       3,
       4
-    ]
+    ],
+    "lang": "es"
   },
   "saved-tmb": {
     "slides": [
@@ -531,7 +534,8 @@
       4,
       5,
       6
-    ]
+    ],
+    "lang": "ca"
   },
   "saved-qualitahub": {
     "slides": [
@@ -785,7 +789,8 @@
       9,
       10,
       11
-    ]
+    ],
+    "lang": "ca"
   },
   "saved-catala": {
     "slides": [
@@ -971,6 +976,7 @@
       9,
       10,
       11
-    ]
+    ],
+    "lang": "ca"
   }
 }

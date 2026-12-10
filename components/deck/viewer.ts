@@ -8,10 +8,14 @@ export const ViewerContext = createContext(false);
 
 /* Enables client-facing signing on the Acceptance page. Present only on the saved-deck
    viewer route (it needs a persisted deck id). `initial` is the existing signature, if the
-   deck was already signed — the page renders the immutable signed state instead of the pad.
-   `lang` is the deck's language (lib/deck/lang.ts): the pad's UI copy follows it. */
-export type SignCtx = { deckId: string; initial: DeckSignature | null; lang?: DeckLang };
+   deck was already signed — the page renders the immutable signed state instead of the pad. */
+export type SignCtx = { deckId: string; initial: DeckSignature | null };
 export const SignContext = createContext<SignCtx | null>(null);
+
+/* The deck's language (Deck.lang, deduced from its text — lib/deck/lang.ts). Copy that does NOT
+   live in the markdown (brand-page fallbacks, the signature pad) reads it so a translated deck
+   doesn't leak Spanish defaults. Defaults to 'es', the language those fallbacks were written in. */
+export const DeckLangContext = createContext<DeckLang>('es');
 
 /* Editor-only callback to open the image gallery for a given slide. Null in viewer mode
    and anywhere images aren't editable (thumbnails, shared view), which makes ImageSlot
