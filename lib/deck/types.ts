@@ -60,7 +60,10 @@ export type DeckType = 'comercial' | 'informe' | 'generica';
 export type SlideKind = Slide['kind'];
 /* `provenance[i]` is the source-block index that produced slide i, or null when the
    slide was injected by compileDeck (manifesto/team/clients/acceptance). */
-export type Deck = { slides: Slide[]; provenance?: (number | null)[] };
+/* `lang`: idioma deducido del texto (lib/deck/lang.ts). Lo usan los textos que NO están en el
+   markdown — los defaults de las páginas de marca y la interfaz de firma — para salir en el idioma
+   del deck en vez de en castellano fijo. */
+export type Deck = { slides: Slide[]; provenance?: (number | null)[]; lang?: 'es' | 'ca' | 'en' };
 
 // Intermediate produced by parse.ts, consumed by classify.ts
 export type Token =

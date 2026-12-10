@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import type { DeckSignature } from '@/lib/decks/types';
+import type { DeckLang } from '@/lib/deck/lang';
 
 /* True when the deck is rendered as a shared, client-facing presentation
    (no editor, no image editing, no site chrome). */
@@ -10,6 +11,11 @@ export const ViewerContext = createContext(false);
    deck was already signed — the page renders the immutable signed state instead of the pad. */
 export type SignCtx = { deckId: string; initial: DeckSignature | null };
 export const SignContext = createContext<SignCtx | null>(null);
+
+/* The deck's language (Deck.lang, deduced from its text — lib/deck/lang.ts). Copy that does NOT
+   live in the markdown (brand-page fallbacks, the signature pad) reads it so a translated deck
+   doesn't leak Spanish defaults. Defaults to 'es', the language those fallbacks were written in. */
+export const DeckLangContext = createContext<DeckLang>('es');
 
 /* Editor-only callback to open the image gallery for a given slide. Null in viewer mode
    and anywhere images aren't editable (thumbnails, shared view), which makes ImageSlot

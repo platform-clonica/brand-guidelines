@@ -2,6 +2,7 @@ import { parse } from './parse.ts';
 import { compile as classifyAll, blockKind } from './classify.ts';
 import { parseBlock, validateBlock } from './model.ts';
 import type { Deck, DeckType } from './types.ts';
+import { detectDeckLang } from './lang.ts';
 
 export * from './types.ts';
 
@@ -28,5 +29,5 @@ export function compileDeck(md: string, _type: DeckType = 'comercial'): Deck {
   const sources = parse(md);
   const slides = classifyAll(md, sources);
   const provenance = sources.map((_, i) => i); // every slide maps back to its source block
-  return { slides, provenance };
+  return { slides, provenance, lang: detectDeckLang(md) };
 }
