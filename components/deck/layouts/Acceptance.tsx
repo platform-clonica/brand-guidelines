@@ -34,7 +34,7 @@ export function Acceptance({ slide, page }: { slide: Extract<Slide, { kind: 'acc
       </div>
 
       {sign ? (
-        <SignatureCapture deckId={sign.deckId} initial={sign.initial} />
+        <SignatureCapture deckId={sign.deckId} initial={sign.initial} lang={sign.lang} />
       ) : (
         <div className="lines" aria-hidden>
           <span />

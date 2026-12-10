@@ -5,26 +5,31 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
    SDK de Supabase entero. Ver la cabecera de lib/decks/publicApi.ts. */
 import { signDeck } from '@/lib/decks/publicApi';
 import type { DeckSignature } from '@/lib/decks/types';
+import { SIGN_STRINGS, type DeckLang } from '@/lib/deck/lang';
 
 /* Client-facing signature pad on the Acceptance page (viewer route only). Draws on a canvas,
    captures name/email, and POSTs to /api/sign. Once signed, the deck shows the immutable
-   signed state to anyone who reopens the link. */
-export function SignatureCapture({ deckId, initial }: { deckId: string; initial: DeckSignature | null }) {
+   signed state to anyone who reopens the link. Its UI copy follows the deck's language (`lang`,
+   deduced from the markdown — see lib/deck/lang.ts), so an English deck prints an English pad. */
+export function SignatureCapture({ deckId, initial, lang = 'es' }: { deckId: string; initial: DeckSignature | null; lang?: DeckLang }) {
   const [signed, setSigned] = useState<DeckSignature | null>(initial);
-  if (signed) return <SignedState sig={signed} />;
-  return <Pad deckId={deckId} onSigned={setSigned} />;
+  const t = SIGN_STRINGS[lang];
+  if (signed) return <SignedState sig={signed} t={t} />;
+  return <Pad deckId={deckId} onSigned={setSigned} t={t} />;
 }
 
-function SignedState({ sig }: { sig: DeckSignature }) {
-  const when = new Date(sig.signed_at).toLocaleString('es-ES', {
+type T = (typeof SIGN_STRINGS)[DeckLang];
+
+function SignedState({ sig, t }: { sig: DeckSignature; t: T }) {
+  const when = new Date(sig.signed_at).toLocaleString(t.dateLocale, {
     day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
   });
   return (
     <div className="signpad signed">
-      <div className="lab">Firmado por el cliente</div>
+      <div className="lab">{t.signedLabel}</div>
       <div className="signbox done">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={sig.signature_png} alt={`Firma de ${sig.signer_name}`} />
+        <img src={sig.signature_png} alt={t.sigAlt(sig.signer_name)} />
       </div>
       <div className="meta">
         <strong>{sig.signer_name}</strong>
@@ -35,7 +40,7 @@ function SignedState({ sig }: { sig: DeckSignature }) {
   );
 }
 
-function Pad({ deckId, onSigned }: { deckId: string; onSigned: (s: DeckSignature) => void }) {
+function Pad({ deckId, onSigned, t }: { deckId: string; onSigned: (s: DeckSignature) => void; t: T }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const [hasInk, setHasInk] = useState(false);
@@ -77,9 +82,9 @@ function Pad({ deckId, onSigned }: { deckId: string; onSigned: (s: DeckSignature
 
   const submit = async () => {
     setError(null);
-    if (!name.trim()) return setError('Indica tu nombre.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setError('Indica un email válido.');
-    if (!hasInk || !canvasRef.current) return setError('Dibuja tu firma.');
+    if (!name.trim()) return setError(t.errName);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setError(t.errEmail);
+    if (!hasInk || !canvasRef.current) return setError(t.errInk);
     setBusy(true);
     try {
       const rec = await signDeck(deckId, {
@@ -89,7 +94,7 @@ function Pad({ deckId, onSigned }: { deckId: string; onSigned: (s: DeckSignature
       });
       onSigned(rec);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo registrar la firma.');
+      setError(e instanceof Error ? e.message : t.errSave);
     } finally {
       setBusy(false);
     }
@@ -97,7 +102,7 @@ function Pad({ deckId, onSigned }: { deckId: string; onSigned: (s: DeckSignature
 
   return (
     <div className="signpad">
-      <div className="lab">Firma del cliente</div>
+      <div className="lab">{t.label}</div>
       <div className="signbox">
         <canvas
           ref={canvasRef}
@@ -108,16 +113,16 @@ function Pad({ deckId, onSigned }: { deckId: string; onSigned: (s: DeckSignature
           onPointerUp={end}
           onPointerLeave={end}
         />
-        {!hasInk && <span className="hint">Dibuja tu firma aquí</span>}
-        {hasInk && <button type="button" className="clear" onClick={clear}>Borrar</button>}
+        {!hasInk && <span className="hint">{t.hint}</span>}
+        {hasInk && <button type="button" className="clear" onClick={clear}>{t.clear}</button>}
       </div>
       <div className="fields">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre y apellidos" aria-label="Nombre" />
-        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" inputMode="email" />
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t.name} aria-label={t.name} />
+        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.email} aria-label={t.email} inputMode="email" />
       </div>
       {error && <div className="err">{error}</div>}
       <button type="button" className="firmar" onClick={submit} disabled={busy}>
-        {busy ? 'Registrando…' : 'Firmar'}
+        {busy ? t.busy : t.submit}
       </button>
     </div>
   );

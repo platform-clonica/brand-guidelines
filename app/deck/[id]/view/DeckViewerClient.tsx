@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo } from 'react';
 import { compileDeck } from '@/lib/deck';
+import { detectDeckLang } from '@/lib/deck/lang';
 import type { DeckType } from '@/lib/deck';
 import type { DeckSignature } from '@/lib/decks/types';
 /* Desde publicApi, NO desde api: `lib/decks/api.ts` importa el SDK de Supabase y esta es una ruta
@@ -25,6 +26,8 @@ export function DeckViewerClient({
 }) {
   const deck = useMemo(() => compileDeck(md, type), [md, type]);
   const clientLogo = useMemo(() => publicLogoUrl(logoPath), [logoPath]);
+  // El deck no guarda su idioma: se deduce del texto para que la firma (UI, no markdown) lo siga.
+  const lang = useMemo(() => detectDeckLang(md), [md]);
 
   useEffect(() => {
     document.body.classList.add('ix-viewer');
@@ -61,7 +64,7 @@ export function DeckViewerClient({
 
   return (
     <div style={{ height: '100vh' }}>
-      <DeckRenderer deck={deck} viewer sign={{ deckId, initial: signature }} clientLogo={clientLogo} />
+      <DeckRenderer deck={deck} viewer sign={{ deckId, initial: signature, lang }} clientLogo={clientLogo} />
     </div>
   );
 }

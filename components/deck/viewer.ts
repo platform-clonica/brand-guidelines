@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import type { DeckSignature } from '@/lib/decks/types';
+import type { DeckLang } from '@/lib/deck/lang';
 
 /* True when the deck is rendered as a shared, client-facing presentation
    (no editor, no image editing, no site chrome). */
@@ -7,8 +8,9 @@ export const ViewerContext = createContext(false);
 
 /* Enables client-facing signing on the Acceptance page. Present only on the saved-deck
    viewer route (it needs a persisted deck id). `initial` is the existing signature, if the
-   deck was already signed — the page renders the immutable signed state instead of the pad. */
-export type SignCtx = { deckId: string; initial: DeckSignature | null };
+   deck was already signed — the page renders the immutable signed state instead of the pad.
+   `lang` is the deck's language (lib/deck/lang.ts): the pad's UI copy follows it. */
+export type SignCtx = { deckId: string; initial: DeckSignature | null; lang?: DeckLang };
 export const SignContext = createContext<SignCtx | null>(null);
 
 /* Editor-only callback to open the image gallery for a given slide. Null in viewer mode
