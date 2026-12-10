@@ -10,18 +10,18 @@ import { DeckLangContext } from '../viewer';
    rigour), as in lib/tokens.ts. */
 const DEFAULT_PARAS: Record<DeckLang, string[]> = {
   es: [
-    '**En el centro no pasa nada nuevo**. Es previsible, cómodo y hoy, la forma más rápida de volverse irrelevante.',
-    'Por eso decidimos operar en los márgenes, lo ambiguo, lo incierto. Ahí están las verdades humanas. Y ahí decidimos quedarnos.',
+    '**En el centro no pasa nada nuevo**. Es previsible, cómodo y, hoy, la forma más rápida de volverse irrelevante.',
+    'Por eso decidimos operar en los márgenes: en lo ambiguo, lo incierto. Ahí están las verdades humanas. Y ahí decidimos quedarnos.',
     'Trabajamos desde ese **espacio liminal**, entre lo que es y lo que está por venir. Lo hacemos cuestionando lo evidente y desplazando el foco, con criterio y perspectiva humana.',
     '**No encajamos en etiquetas ni vestimos de ellas.**',
     'Somos un **compañero**: cercano, implicado y enfocado en lo que realmente importa. Trabajamos con rigor, naturalidad y criterio.',
   ],
   ca: [
     '**Al centre no hi passa res de nou**. És previsible, còmode i, avui, la manera més ràpida de tornar-se irrellevant.',
-    'Per això vam decidir operar als marges, en allò ambigu, en allò incert. Allà hi ha les veritats humanes. I allà vam decidir quedar-nos.',
+    'Per això vam decidir operar als marges: en allò ambigu, en allò incert. Allà hi ha les veritats humanes. I allà vam decidir quedar-nos.',
     'Treballem des d’aquest **espai liminal**, entre el que és i el que està per venir. Ho fem qüestionant allò evident i desplaçant el focus, amb criteri i perspectiva humana.',
     '**No encaixem en etiquetes ni ens en vestim.**',
-    'Som un **company**: proper, implicat i enfocat en allò que realment importa. Treballem amb rigor, naturalitat i criteri.',
+    'Som un **partner**: proper, implicat i enfocat en allò que realment importa. Treballem amb rigor, naturalitat i criteri.',
   ],
   en: [
     '**Nothing new happens at the centre**. It is predictable, comfortable and, today, the fastest way to become irrelevant.',
